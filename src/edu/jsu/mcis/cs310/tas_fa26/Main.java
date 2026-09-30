@@ -7,6 +7,7 @@ import java.util.*;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 // Aayan Pandit - preliminary setup complete.
+//Kam Rice - I like Pineapples and Strawberries
 public class Main {
 
     public static void main(String[] args) {
