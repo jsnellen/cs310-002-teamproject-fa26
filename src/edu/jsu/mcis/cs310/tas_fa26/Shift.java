@@ -32,7 +32,6 @@ public class Shift {
         this.lunchduration = minutesBetween(lunchstart, lunchstop);
 
     }
-
     private static long minutesBetween(LocalTime start, LocalTime stop) {
         long minutes = ChronoUnit.MINUTES.between(start, stop);
         if (minutes < 0) {
