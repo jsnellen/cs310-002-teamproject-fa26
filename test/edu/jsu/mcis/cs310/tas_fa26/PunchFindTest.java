@@ -72,4 +72,40 @@ public class PunchFindTest {
 
     }
     
+    @Test 
+    public void testFindPunches4 () {
+        
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        
+        /* Retrieve Punches from Database */
+        
+        Punch p10 = punchDAO.find();
+        Punch p11 = punchDAO.find();
+        Punch p12 = punchDAO.find();
+        
+        /* Compare to Expected Values */
+        
+        assertEquals("#321081BD TIME OUT: MON 07/11/2018 00:16:45", p10.printOriginal());
+        assertEquals("#913597CH TIME OUT: WED 07/22/2018 05:23:11", p11.printOriginal());
+        assertEquals("#864329HL TIME OUT: SAT 07/29/2018 07:22:15", p12.printOriginal());        
+    }
+    
+    @Test 
+    public void testFindPunches5 () {
+    
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        
+        /* Retrieve Punches from Database */
+        
+        Punch p13 = punchDAO.find();
+        Punch p14 = punchDAO.find();
+        Punch p15 = punchDAO.find(); 
+        
+        /* Compare to Expected Values */
+        
+        assertEquals("#7621083DT TIME OUT: TUE 08/12/2018 00:13:33", p13.printOriginal()); 
+        assertEquals("#6541083GM TIME OUT: FRI 08/20/2018 00:15:53",p14.printOriginal());
+        assertEquals("#4821964JT TIME OUT: SAT 08/24/2018 00:17:29",p15.printOrginal());
+}
+    
 }
