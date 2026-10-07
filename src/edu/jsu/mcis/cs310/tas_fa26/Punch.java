@@ -77,7 +77,7 @@ public class Punch {
             punchtype,
             originaltimestamp.format(
                 java.time.format.DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss")
-            )
+            ).toUpperCase()
         );
     }
     
