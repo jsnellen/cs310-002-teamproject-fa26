@@ -40,4 +40,7 @@ public final class DAOFactory {
         return new ShiftDAO(this);
     }
 
+    public PunchDAO getPunchDAO() { return new PunchDAO(this);
+    }
+
 }
