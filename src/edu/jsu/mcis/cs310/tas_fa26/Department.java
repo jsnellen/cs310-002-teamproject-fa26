@@ -1,4 +1,4 @@
-package edu.jsu.mcis.cs310.tas_sp26;
+package edu.jsu.mcis.cs310.tas_fa26;
 
 public class Department {
 
