@@ -1,9 +1,9 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
+import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
 import org.junit.*;
 import static org.junit.Assert.*;
-import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
 
 public class PunchFindTest {
 
@@ -22,13 +22,13 @@ public class PunchFindTest {
         PunchDAO punchDAO = daoFactory.getPunchDAO();
 
         /* Retrieve Punches from Database */
-        
+
         Punch p1 = punchDAO.find(3433);
         Punch p2 = punchDAO.find(3325);
         Punch p3 = punchDAO.find(1963);
 
         /* Compare to Expected Values */
-        
+
         assertEquals("#D2C39273 CLOCK IN: WED 09/05/2018 07:00:07", p1.printOriginal());
         assertEquals("#DFD9BB5C CLOCK IN: TUE 09/04/2018 08:00:00", p2.printOriginal());
         assertEquals("#99F0C0FA CLOCK IN: SAT 08/18/2018 06:00:00", p3.printOriginal());
@@ -53,7 +53,7 @@ public class PunchFindTest {
         assertEquals("#FCE87D9F CLOCK OUT: MON 08/20/2018 17:30:00", p6.printOriginal());
 
     }
-    
+
     @Test
     public void testFindPunches3() {
 
@@ -72,41 +72,39 @@ public class PunchFindTest {
         assertEquals("#67637925 TIME OUT: TUE 08/07/2018 23:12:34", p9.printOriginal());
 
     }
-    
-    @Test 
-    public void testFindPunches4 () {
-        
+
+    @Test
+    public void testFindPunches4() {
+
         PunchDAO punchDAO = daoFactory.getPunchDAO();
-        
-        /* Retrieve Punches from Database */
-        
-        Punch p10 = punchDAO.find();
-        Punch p11 = punchDAO.find();
-        Punch p12 = punchDAO.find();
-        
+
+        /* Retrieve a Punch that does not exist */
+
+        Punch p10 = punchDAO.find(999999);
+
         /* Compare to Expected Values */
-        
-        assertEquals("#321081BD TIME OUT: MON 07/11/2018 00:16:45", p10.printOriginal());
-        assertEquals("#913597CH TIME OUT: WED 07/22/2018 05:23:11", p11.printOriginal());
-        assertEquals("#864329HL TIME OUT: SAT 07/29/2018 07:22:15", p12.printOriginal());        
+
+        assertNull(p10);
+
     }
-    
-    @Test 
-    public void testFindPunches5 () {
-    
+
+    @Test
+    public void testFindPunches5() {
+
         PunchDAO punchDAO = daoFactory.getPunchDAO();
-        
+
         /* Retrieve Punches from Database */
-        
-        Punch p13 = punchDAO.find();
-        Punch p14 = punchDAO.find();
-        Punch p15 = punchDAO.find(); 
-        
+
+        Punch p11 = punchDAO.find(2686);
+        Punch p12 = punchDAO.find(2831);
+        Punch p13 = punchDAO.find(1841);
+
         /* Compare to Expected Values */
-        
-        assertEquals("#7621083DT TIME OUT: TUE 08/12/2018 00:13:33", p13.printOriginal()); 
-        assertEquals("#6541083GM TIME OUT: FRI 08/20/2018 00:15:53",p14.printOriginal());
-        assertEquals("#4821964JT TIME OUT: SAT 08/24/2018 00:17:29",p15.printOrginal());
-}
-    
+
+        assertEquals("#1D52BFA2 CLOCK IN: MON 08/27/2018 06:59:55", p11.printOriginal());
+        assertEquals("#E880B82A CLOCK IN: TUE 08/28/2018 07:00:05", p12.printOriginal());
+        assertEquals("#8D9E5710 CLOCK IN: SAT 08/18/2018 06:05:36", p13.printOriginal());
+
+    }
+
 }
