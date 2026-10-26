@@ -1,5 +1,6 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
+import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import org.junit.*;
 import static org.junit.Assert.*;
@@ -72,4 +73,40 @@ public class PunchFindTest {
 
     }
     
+        @Test
+    public void testFindClockInDetails() {
+
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        Punch punch = punchDAO.find(3433);
+
+        assertNotNull(punch);
+        assertEquals(Integer.valueOf(3433), punch.getId());
+        assertNotNull(punch.getBadge());
+        assertEquals("D2C39273", punch.getBadge().getId());
+        assertEquals(EventType.CLOCK_IN, punch.getPunchtype());
+        assertEquals(
+            java.time.LocalDateTime.of(2018, 9, 5, 7, 0, 7),
+            punch.getOriginaltimestamp()
+        );
+
+    }
+
+    @Test
+    public void testFindClockOutDetails() {
+
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        Punch punch = punchDAO.find(5702);
+
+        assertNotNull(punch);
+        assertEquals(Integer.valueOf(5702), punch.getId());
+        assertNotNull(punch.getBadge());
+        assertEquals("0FFA272B", punch.getBadge().getId());
+        assertEquals(EventType.CLOCK_OUT, punch.getPunchtype());
+        assertEquals(
+            java.time.LocalDateTime.of(2018, 9, 24, 17, 30, 4),
+            punch.getOriginaltimestamp()
+        );
+
+    }
 }
+

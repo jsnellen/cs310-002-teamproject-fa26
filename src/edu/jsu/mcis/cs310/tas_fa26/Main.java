@@ -7,7 +7,9 @@ import java.util.*;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 // Aayan Pandit - preliminary setup complete.
-//Kam Rice - I like Pineapples and Strawberries
+// Kam Rice - I like Pineapples and Strawberries
+// Oliver Porter - completed preliminary setup.
+// Ayush Acharya - preliminary setup complete.
 public class Main {
 
     public static void main(String[] args) {
