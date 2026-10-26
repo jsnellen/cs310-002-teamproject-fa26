@@ -61,4 +61,28 @@ public class BadgeFindTest {
 
     }
     
+        @Test
+    public void testFindBadge4() {
+
+        BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
+        Badge badge = badgeDAO.find("12565C60");
+
+        assertNotNull(badge);
+        assertEquals("12565C60", badge.getId());
+        assertEquals("Chapman, Joshua E", badge.getDescription());
+
+    }
+
+    @Test
+    public void testFindBadge5() {
+
+        BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
+        Badge badge = badgeDAO.find("08D01475");
+
+        assertNotNull(badge);
+        assertEquals("08D01475", badge.getId());
+        assertEquals("Littell, Amie D", badge.getDescription());
+
+    }
+    
 }
