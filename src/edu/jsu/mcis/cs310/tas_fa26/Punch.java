@@ -69,14 +69,14 @@ public class Punch {
         LocalTime punchTime = ts.toLocalTime();
         DayOfWeek day = ts.getDayOfWeek();
 
-        int interval = s.getRoundinterval();
-        int grace = s.getGraceperiod();
-        int dock = s.getDockpenalty();
+        int interval = s.getRoundInterval();
+        int grace = s.getGracePeriod();
+        int dock = s.getDockPenalty();
 
-        LocalTime shiftStart = s.getStart();
-        LocalTime shiftStop = s.getStop();
-        LocalTime lunchStart = s.getLunchstart();
-        LocalTime lunchStop = s.getLunchstop();
+        LocalTime shiftStart = s.getShiftStart();
+        LocalTime shiftStop = s.getShiftStop();
+        LocalTime lunchStart = s.getLunchStart();
+        LocalTime lunchStop = s.getLunchStop();
 
         adjustedtimestamp = ts.withSecond(0).withNano(0);
         adjustmenttype = PunchAdjustmentType.NONE;
