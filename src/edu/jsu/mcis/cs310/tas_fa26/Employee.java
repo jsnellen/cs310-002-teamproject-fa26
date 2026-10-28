@@ -12,11 +12,12 @@ public class Employee {
     private final String lastname;
     private final EmployeeType employeeType;
     private final Department department;
+    private final Shift shift;
     private final Timestamp active;
 
     public Employee(int id, Badge badge, String firstname, String middlename,
                     String lastname, EmployeeType employeeType,
-                    Department department, Timestamp active) {
+                    Department department, Timestamp active, Shift shift) {
 
         this.id = id;
         this.badge = badge;
@@ -26,6 +27,7 @@ public class Employee {
         this.employeeType = employeeType;
         this.department = department;
         this.active = active;
+        this.shift = shift;
     }
 
     public int getId() {
@@ -54,6 +56,10 @@ public class Employee {
 
     public Department getDepartment() {
         return department;
+    }
+
+    public Shift getShift() {
+        return shift;
     }
 
     public Timestamp getActive() {

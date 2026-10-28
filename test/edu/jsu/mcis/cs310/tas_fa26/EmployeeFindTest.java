@@ -81,4 +81,29 @@ public class EmployeeFindTest {
 
     }
     
+        @Test
+    public void testFindEmployee5() {
+
+        EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+        BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
+
+        Badge badge = badgeDAO.find("B6902696");
+        assertNotNull(badge);
+
+        Employee employee = employeeDAO.find(badge);
+        assertNotNull(employee);
+        assertEquals("B6902696", employee.getBadge().getId());
+
+        Shift shift = employee.getShift();
+        assertNotNull(shift);
+        assertEquals(Integer.valueOf(1), shift.getId());
+
+        assertEquals(
+                "Shift 1: 07:00 - 15:30 (510 minutes); "
+                + "Lunch: 12:00 - 12:30 (30 minutes)",
+                shift.toString()
+        );
+
+    }
+    
 }

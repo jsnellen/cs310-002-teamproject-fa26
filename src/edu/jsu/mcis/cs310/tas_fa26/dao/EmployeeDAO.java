@@ -103,7 +103,8 @@ public class EmployeeDAO {
                 lastname,
                 employeeType,
                 department,
-                rs.getTimestamp("active")
+                rs.getTimestamp("active"),
+                daoFactory.getShiftDAO().find(badge)
         );
     }
 }
