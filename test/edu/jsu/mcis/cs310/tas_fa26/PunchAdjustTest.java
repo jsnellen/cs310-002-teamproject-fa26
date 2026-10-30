@@ -191,5 +191,25 @@ public class PunchAdjustTest {
         assertEquals("#ADD650A8 CLOCK OUT: TUE 09/11/2018 15:30:00 (Shift Stop)", p7.printAdjusted());
 
     }
+    @Test
+    public void testAdjustTimeOut() {
 
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        ShiftDAO shiftDAO = daoFactory.getShiftDAO();
+
+        Shift s1 = shiftDAO.find(1);
+        Punch p = punchDAO.find(954);
+
+        p.adjust(s1);
+
+        assertEquals(
+            "#618072EA TIME OUT: FRI 08/10/2018 00:12:35",
+            p.printOriginal()
+        );
+
+        assertEquals(
+            "#618072EA TIME OUT: FRI 08/10/2018 00:12:00 (None)",
+            p.printAdjusted()
+        );
+    }
 }
