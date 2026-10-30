@@ -81,4 +81,19 @@ public class EmployeeFindTest {
 
     }
     
+    @Test
+    public void testFindEmployee5() {
+
+    EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+
+    /* Retrieve Employee from Database (by ID) */
+
+    Employee e5 = employeeDAO.find(16);
+
+    /* Compare to Expected Values */
+
+    assertEquals("ID #16: Woods, Matthew S (#28DC3FB8), Type: Full-Time, Department: Grinding, Active: 07/28/2015", e5.toString());
+
+    }
+
 }
