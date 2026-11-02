@@ -3,6 +3,8 @@ package edu.jsu.mcis.cs310.tas_fa26;
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
+import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
+import edu.jsu.mcis.cs310.tas_fa26.dao.ShiftDAO;
 import java.util.*;
 import org.junit.*;
 import static org.junit.Assert.*;
@@ -141,6 +143,93 @@ public class JSONTest {
             e.printStackTrace();
         }
 
+    }
+    
+    @Test
+    public void testJSONNumber4() {
+
+        try {
+
+            BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
+
+            PunchDAO punchDAO = daoFactory.getPunchDAO();
+            ShiftDAO shiftDAO = daoFactory.getShiftDAO();
+
+            /* Expected JSON Data */
+            String expectedJSON = "[{\"originaltimestamp\":\"WED 08/01/2018 06:36:16\",\"badgeid\":\"76E920D9\",\"adjustedtimestamp\":\"WED 08/01/2018 06:30:00\",\"adjustmenttype\":\"Interval Round\",\"id\":\"148\",\"terminalid\":\"103\",\"punchtype\":\"CLOCK IN\"},{\"originaltimestamp\":\"WED 08/01/2018 16:33:14\",\"badgeid\":\"76E920D9\",\"adjustedtimestamp\":\"WED 08/01/2018 16:30:00\",\"adjustmenttype\":\"Lunch Start\",\"id\":\"248\",\"terminalid\":\"103\",\"punchtype\":\"CLOCK OUT\"}]";
+
+            ArrayList<HashMap<String, String>> expected = (ArrayList) Jsoner.deserialize(expectedJSON);
+
+            /* Get Punch/Badge/Shift Objects */
+            Punch p = punchDAO.find(148);
+            Badge b = badgeDAO.find(p.getBadge().getId());
+            Shift s = shiftDAO.find(b);
+
+            /* Get/Adjust Daily Punch List */
+            ArrayList<Punch> dailypunchlist = punchDAO.list(b, p.getOriginaltimestamp().toLocalDate());
+
+            for (Punch punch : dailypunchlist) {
+                punch.adjust(s);
+            }
+
+            /* JSON Conversion */
+            String actualJSON = DAOUtility.getPunchListAsJSON(dailypunchlist);
+          
+
+            ArrayList<HashMap<String, String>> actual = (ArrayList) Jsoner.deserialize(actualJSON);
+
+            /* Compare to Expected JSON */
+            assertEquals(expected, actual);
+
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+    }
+    
+    @Test
+    public void testJSONNumber5() {
+
+        try {
+
+            BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
+
+            PunchDAO punchDAO = daoFactory.getPunchDAO();
+            ShiftDAO shiftDAO = daoFactory.getShiftDAO();
+
+            /* Expected JSON Data */
+            String expectedJSON = "[{\"originaltimestamp\":\"WED 08/01/2018 06:59:00\",\"badgeid\":\"07901755\",\"adjustedtimestamp\":\"WED 08/01/2018 07:00:00\",\"adjustmenttype\":\"Shift Start\",\"id\":\"186\",\"terminalid\":\"101\",\"punchtype\":\"CLOCK IN\"},{\"originaltimestamp\":\"WED 08/01/2018 15:33:25\",\"badgeid\":\"07901755\",\"adjustedtimestamp\":\"WED 08/01/2018 15:30:00\",\"adjustmenttype\":\"Shift Stop\",\"id\":\"227\",\"terminalid\":\"101\",\"punchtype\":\"CLOCK OUT\"}]";
+
+            ArrayList<HashMap<String, String>> expected = (ArrayList) Jsoner.deserialize(expectedJSON);
+
+            /* Get Punch/Badge/Shift Objects */
+            Punch p = punchDAO.find(186);
+            Badge b = badgeDAO.find(p.getBadge().getId());
+            Shift s = shiftDAO.find(b);
+
+            /* Get/Adjust Daily Punch List */
+            ArrayList<Punch> dailypunchlist = punchDAO.list(b, p.getOriginaltimestamp().toLocalDate());
+
+            for (Punch punch : dailypunchlist) {
+                punch.adjust(s);
+            }
+
+            /* JSON Conversion */
+            String actualJSON = DAOUtility.getPunchListAsJSON(dailypunchlist);
+          
+          
+
+            ArrayList<HashMap<String, String>> actual = (ArrayList) Jsoner.deserialize(actualJSON);
+
+            /* Compare to Expected JSON */
+            assertEquals(expected, actual);
+
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+        
     }
 
 }
