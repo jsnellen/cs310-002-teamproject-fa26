@@ -7,6 +7,8 @@ import java.util.*;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 // Aayan Pandit - preliminary setup complete.
+// Kam Rice - preliminary setup complete.
+// Oliver Porter - completed preliminary setup.
 // Oliver Porter - completed preliminary setup. 
 // Ayush Acharya - preliminary setup complete.
 public class Main {
