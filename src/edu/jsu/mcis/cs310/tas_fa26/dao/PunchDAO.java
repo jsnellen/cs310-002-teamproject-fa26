@@ -173,6 +173,80 @@ public class PunchDAO {
 
         return punches;
     }
+    /**
+     * Retrieves punches from the beginning date through the ending date.
+     * Includes a closing punch on the following day for an overnight pair.
+     *
+     * @param badge the employee's badge
+     * @param begin the first date to include
+     * @param end the last date to include
+     * @return punches in chronological order
+     */
+    public ArrayList<Punch> list(
+            Badge badge, LocalDate begin, LocalDate end) {
+
+        if (end.isBefore(begin)) {
+            throw new IllegalArgumentException(
+                    "End date cannot be before start date.");
+        }
+
+        ArrayList<Punch> punches = new ArrayList<>();
+        Connection conn = daoFactory.getConnection();
+
+        String query = "SELECT id FROM event "
+                + "WHERE badgeid = ? "
+                + "AND `timestamp` >= ? AND `timestamp` < ? "
+                + "ORDER BY `timestamp`, id";
+
+        try {
+
+            try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+                ps.setString(1, badge.getId());
+                ps.setTimestamp(2, java.sql.Timestamp.valueOf(
+                        begin.atStartOfDay()));
+                ps.setTimestamp(3, java.sql.Timestamp.valueOf(
+                        end.plusDays(1).atStartOfDay()));
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        punches.add(find(rs.getInt("id")));
+                    }
+                }
+            }
+
+            // Check for an overnight closing punch only if still clocked in.
+            if (!punches.isEmpty()
+                    && punches.get(punches.size() - 1).getPunchtype()
+                    == EventType.CLOCK_IN) {
+
+                try (PreparedStatement ps =
+                        conn.prepareStatement(QUERY_NEXT_DAY_FIRST)) {
+
+                    ps.setString(1, badge.getId());
+                    ps.setDate(2, java.sql.Date.valueOf(end.plusDays(1)));
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (rs.next()) {
+
+                            Punch next = find(rs.getInt("id"));
+                            EventType type = next.getPunchtype();
+
+                            if (type == EventType.CLOCK_OUT
+                                    || type == EventType.TIME_OUT) {
+                                punches.add(next);
+                            }
+                        }
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new DAOException(e.getMessage());
+        }
+
+        return punches;
+    }
 
     public int create(Punch punch) {
 
