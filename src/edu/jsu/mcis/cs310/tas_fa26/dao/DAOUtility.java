@@ -5,6 +5,8 @@ import java.util.*;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import com.github.cliftonlabs.json_simple.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * 
@@ -15,4 +17,9 @@ import com.github.cliftonlabs.json_simple.*;
  */
 public final class DAOUtility {
 
+}
+
+public static int calculateTotalMinutes (Array<Punch> dailypunchlist, Shift shift)
+{
+    
 }
