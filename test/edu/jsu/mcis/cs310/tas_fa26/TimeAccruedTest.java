@@ -5,6 +5,9 @@ import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 import java.util.ArrayList;
 import org.junit.*;
 import static org.junit.Assert.*;
+import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
+import edu.jsu.mcis.cs310.tas_fa26.dao.ShiftDAO;
+
 
 public class TimeAccruedTest {
 
@@ -134,6 +137,32 @@ public class TimeAccruedTest {
         /* Compare to Expected Value */
         
         assertEquals(540, m);
+
+    }
+    
+    @Test
+    public void testMinutesAccruedEmptyList() {
+
+    ShiftDAO shiftDAO = daoFactory.getShiftDAO();
+    PunchDAO punchDAO = daoFactory.getPunchDAO();
+
+    /* Get Shift Object */
+
+    Punch p = punchDAO.find(3634);
+    Badge b = p.getBadge();
+    Shift s = shiftDAO.find(b);
+
+    /* Create Empty Punch List */
+
+    ArrayList<Punch> dailypunchlist = new ArrayList<>();
+
+    /* Compute Daily Total */
+
+    int m = DAOUtility.calculateTotalMinutes(dailypunchlist, s);
+
+    /* Compare to Expected Value */
+
+    assertEquals(0, m);
 
     }
 
