@@ -9,8 +9,8 @@ import java.time.format.DateTimeFormatter;
 // Aayan Pandit - preliminary setup complete.
 // Kam Rice - preliminary setup complete.
 // Oliver Porter - completed preliminary setup.
-// Oliver Porter - completed preliminary setup. 
 // Ayush Acharya - preliminary setup complete.
+// Goldton Williams - preliminary setup complete.
 public class Main {
 
     public static void main(String[] args) {
