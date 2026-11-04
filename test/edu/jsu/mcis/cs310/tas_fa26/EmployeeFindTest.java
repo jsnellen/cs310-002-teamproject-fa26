@@ -19,7 +19,7 @@ public class EmployeeFindTest {
 
     @Test
     public void testFindEmployee1() {
-        
+
         EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
 
         /* Retrieve Employee from Database (by ID) */
@@ -27,14 +27,14 @@ public class EmployeeFindTest {
         Employee e1 = employeeDAO.find(14);
 
         /* Compare to Expected Values */
-        
+
         assertEquals("ID #14: Donaldson, Kathleen C (#229324A4), Type: Full-Time, Department: Press, Active: 02/02/2017", e1.toString());
 
     }
-    
+
     @Test
     public void testFindEmployee2() {
-        
+
         EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
         BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
 
@@ -44,14 +44,14 @@ public class EmployeeFindTest {
         Employee e2 = employeeDAO.find(b);
 
         /* Compare to Expected Values */
-        
+
         assertEquals("ID #82: Taylor, Jennifer T (#ADD650A8), Type: Full-Time, Department: Office, Active: 02/13/2016", e2.toString());
 
     }
-    
+
     @Test
     public void testFindEmployee3() {
-        
+
         EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
 
         /* Retrieve Employee from Database (by ID) */
@@ -59,14 +59,14 @@ public class EmployeeFindTest {
         Employee e3 = employeeDAO.find(127);
 
         /* Compare to Expected Values */
-        
+
         assertEquals("ID #127: Elliott, Nancy L (#EC531DE6), Type: Temporary / Part-Time, Department: Shipping, Active: 09/22/2015", e3.toString());
 
     }
-    
+
     @Test
     public void testFindEmployee4() {
-        
+
         EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
         BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
 
@@ -76,13 +76,28 @@ public class EmployeeFindTest {
         Employee e4 = employeeDAO.find(b);
 
         /* Compare to Expected Values */
-        
+
         assertEquals("ID #93: Leist, Rodney J (#C1E4758D), Type: Temporary / Part-Time, Department: Warehouse, Active: 10/09/2015", e4.toString());
 
     }
-    
-        @Test
+
+    @Test
     public void testFindEmployee5() {
+
+        EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+
+        /* Retrieve Employee from Database (by ID) */
+
+        Employee e5 = employeeDAO.find(16);
+
+        /* Compare to Expected Values */
+
+        assertEquals("ID #16: Woods, Matthew S (#28DC3FB8), Type: Full-Time, Department: Grinding, Active: 07/28/2015", e5.toString());
+
+    }
+
+    @Test
+    public void testFindEmployeeAssignedShift() {
 
         EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
         BadgeDAO badgeDAO = daoFactory.getBadgeDAO();
@@ -105,5 +120,5 @@ public class EmployeeFindTest {
         );
 
     }
-    
+
 }
