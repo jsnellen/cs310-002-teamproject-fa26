@@ -176,5 +176,49 @@ public class AbsenteeismTest {
                 a2.toString());
 
     }
+    
+    @Test
+    public void testAbsenteeismPercentage() {
 
+    AbsenteeismDAO absenteeismDAO = daoFactory.getAbsenteeismDAO();
+    EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+
+    /* Retrieve Employee From Database */
+
+    Employee e = employeeDAO.find(16);
+
+    /* Retrieve Existing Absenteeism Record */
+
+    LocalDate ts = LocalDate.of(2018, 9, 2);
+
+    Absenteeism a = absenteeismDAO.find(e, ts);
+
+    /* Compare to Expected Value */
+
+    assertNotNull(a);
+    assertEquals(0, new BigDecimal("2.50").compareTo(a.getPercentage()));
+
+    }
+    
+    @Test
+    public void testAbsenteeismPayPeriodStart() {
+
+    EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+
+    /* Retrieve Employee From Database */
+
+    Employee e = employeeDAO.find(16);
+
+    /* Create Absenteeism Using A Midweek Date */
+
+    LocalDate ts = LocalDate.of(2018, 9, 5);
+    BigDecimal percentage = new BigDecimal("2.50");
+
+    Absenteeism a = new Absenteeism(e, ts, percentage);
+
+    /* Verify Pay Period Begins On Sunday */
+
+    assertEquals(LocalDate.of(2018, 9, 2), a.getPayperiod());
+
+    }
 }
