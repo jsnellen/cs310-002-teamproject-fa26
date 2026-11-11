@@ -155,12 +155,53 @@ public final class DAOUtility {
     public static String getPunchListAsJSON(
             ArrayList<Punch> dailypunchlist) {
 
+        return Jsoner.serialize(createPunchData(dailypunchlist));
+    }
+
+    /**
+     * Encodes adjusted pay-period punches, total accrued minutes,
+     * and absenteeism as JSON.
+     *
+     * @param punchlist the already adjusted punches for the pay period
+     * @param shift the employee's assigned shift
+     * @return JSON containing punchlist, totalminutes, and absenteeism
+     */
+    public static String getPunchListPlusTotalsAsJSON(
+            ArrayList<Punch> punchlist, Shift shift) {
+
+        HashMap<String, Object> json = new HashMap<>();
+
+        json.put("punchlist", createPunchData(punchlist));
+
+        // The supplied tests expect a JSON number for totalminutes.
+        json.put("totalminutes",
+                calculateTotalMinutes(punchlist, shift));
+
+        String absenteeism = calculateAbsenteeism(punchlist, shift)
+                .setScale(2, RoundingMode.HALF_UP)
+                .toPlainString() + "%";
+
+        json.put("absenteeism", absenteeism);
+
+        return Jsoner.serialize(json);
+    }
+
+    /**
+     * Copies punch properties into maps for JSON serialization.
+     * Preserves the order of the supplied punch list.
+     *
+     * @param punchlist the already adjusted punches to encode
+     * @return a list of maps containing string-valued punch properties
+     */
+    private static ArrayList<HashMap<String, String>> createPunchData(
+            ArrayList<Punch> punchlist) {
+
         ArrayList<HashMap<String, String>> jsonData = new ArrayList<>();
 
         DateTimeFormatter dtf =
                 DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
 
-        for (Punch punch : dailypunchlist) {
+        for (Punch punch : punchlist) {
 
             HashMap<String, String> punchData = new HashMap<>();
 
@@ -181,6 +222,6 @@ public final class DAOUtility {
             jsonData.add(punchData);
         }
 
-        return Jsoner.serialize(jsonData);
+        return jsonData;
     }
 }
