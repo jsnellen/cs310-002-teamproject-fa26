@@ -190,7 +190,6 @@ public class PunchListFindTest {
     private void checkPunchList(int punchid) {
 
         PunchDAO punchDAO = daoFactory.getPunchDAO();
-
         Punch p = punchDAO.find(punchid);
         Badge b = p.getBadge();
         LocalDate day = p.getOriginaltimestamp().toLocalDate();
@@ -207,13 +206,13 @@ public class PunchListFindTest {
             /* Same badge */
             assertEquals(b.getId(), punch.getBadge().getId());
 
-            /* Ordered by timestamp */
+            /* Ordered by timestamp*/
             if (i > 0) {
                 assertFalse(punch.getOriginaltimestamp()
                         .isBefore(list.get(i - 1).getOriginaltimestamp()));
             }
 
-            /* Only the last punch may be from the next day, and only if it's an out punch */
+            /* Only the last punch may be from the next day and only if it's an out punch */
             if (!punchDay.equals(day)) {
                 assertEquals(list.size() - 1, i);
                 assertEquals(day.plusDays(1), punchDay);

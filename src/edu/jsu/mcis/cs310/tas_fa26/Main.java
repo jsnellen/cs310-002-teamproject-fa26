@@ -11,8 +11,17 @@ import java.time.format.DateTimeFormatter;
 // Oliver Porter - completed preliminary setup.
 // Ayush Acharya - preliminary setup complete.
 // Goldton Williams - preliminary setup complete.
+/**
+ * Entry point of the application. Tests the database connection by
+ * looking up a badge.
+ */
 public class Main {
 
+    /**
+     * Connects to the database, finds a test badge, and prints it.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         
         // Test Database Connectivity.  First, get DAO objects ...
