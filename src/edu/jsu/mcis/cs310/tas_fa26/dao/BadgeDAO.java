@@ -3,18 +3,33 @@ package edu.jsu.mcis.cs310.tas_fa26.dao;
 import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import java.sql.*;
 
+/**
+ * Data access object for reading badges from the database.
+ */
 public class BadgeDAO {
 
     private static final String QUERY_FIND = "SELECT * FROM badge WHERE id = ?";
 
     private final DAOFactory daoFactory;
 
+    /**
+     * Creates a BadgeDAO that uses the factory's connection.
+     *
+     * @param daoFactory the factory that supplies the connection
+     */
     BadgeDAO(DAOFactory daoFactory) {
 
         this.daoFactory = daoFactory;
 
     }
 
+    /**
+     * Finds a badge by its ID.
+     *
+     * @param id the badge ID
+     * @return the badge, or null if no badge has that ID
+     * @throws DAOException if a database error occurs
+     */
     public Badge find(String id) {
 
         Badge badge = null;

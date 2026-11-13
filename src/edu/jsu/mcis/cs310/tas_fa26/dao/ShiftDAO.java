@@ -9,6 +9,10 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.HashMap;
 
+/**
+ * Data access object for reading shifts and their daily
+ * schedules from the database.
+ */
 public class ShiftDAO {
 
     private static final String QUERY_FIND =
@@ -42,10 +46,23 @@ public class ShiftDAO {
 
     private final DAOFactory daoFactory;
 
+    /**
+     * Creates a ShiftDAO that uses the factory's connection.
+     *
+     * @param daoFactory the factory that supplies the connection
+     */
     public ShiftDAO(DAOFactory daoFactory) {
         this.daoFactory = daoFactory;
     }
 
+    /**
+     * Copies the daily schedule columns from the current row
+     * into a map.
+     *
+     * @param rs the result set positioned on a schedule row
+     * @return the schedule fields as strings
+     * @throws SQLException if a column cannot be read
+     */
     private HashMap<String, String> getScheduleData(ResultSet rs)
             throws SQLException {
 
@@ -64,6 +81,13 @@ public class ShiftDAO {
         return data;
     }
 
+    /**
+     * Finds a shift by its ID, with its default daily schedule.
+     *
+     * @param shiftid the shift ID
+     * @return the shift, or null if no shift has that ID
+     * @throws DAOException if a database error occurs
+     */
     public Shift find(int shiftid) {
 
         try {
@@ -99,6 +123,13 @@ public class ShiftDAO {
         return null;
     }
 
+    /**
+     * Finds the shift assigned to the employee with the given badge.
+     *
+     * @param badge the employee's badge
+     * @return the employee's shift, or null if none is found
+     * @throws DAOException if a database error occurs
+     */
     public Shift find(Badge badge) {
 
         if (badge == null) {
@@ -128,6 +159,17 @@ public class ShiftDAO {
         return null;
     }
 
+    /**
+     * Finds the employee's shift for the pay period containing the
+     * given date, with any schedule overrides that apply to that
+     * period. Badge-specific overrides take priority over ones that
+     * apply to all employees.
+     *
+     * @param badge the employee's badge
+     * @param date any date in the pay period
+     * @return the shift with overrides applied, or null if none is found
+     * @throws DAOException if a database error occurs
+     */
     public Shift find(Badge badge, LocalDate date) {
 
         if (badge == null || date == null) {

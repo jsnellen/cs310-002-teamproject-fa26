@@ -6,6 +6,10 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Represents a single time clock punch (clock-in, clock-out,
+ * or time-out) and its adjusted time.
+ */
 public class Punch {
 
     private Integer id;
@@ -16,6 +20,15 @@ public class Punch {
     private LocalDateTime adjustedtimestamp;
     private PunchAdjustmentType adjustmenttype;
 
+    /**
+     * Creates a punch loaded from the database.
+     *
+     * @param id the punch ID
+     * @param terminalid the ID of the terminal used
+     * @param badge the badge that was punched
+     * @param timestamp the original time of the punch
+     * @param eventtype the type of punch
+     */
     public Punch(Integer id, int terminalid, Badge badge,
                  LocalDateTime timestamp, EventType eventtype) {
 
@@ -28,6 +41,13 @@ public class Punch {
         this.adjustmenttype = null;
     }
 
+    /**
+     * Creates a new punch at the current time, not yet saved.
+     *
+     * @param terminalid the ID of the terminal used
+     * @param badge the badge that was punched
+     * @param punchtype the type of punch
+     */
     public Punch(int terminalid, Badge badge, EventType punchtype) {
 
         this.id = null;
@@ -39,34 +59,77 @@ public class Punch {
         this.adjustmenttype = null;
     }
 
+    /**
+     * Returns the punch ID, or null if not yet saved.
+     *
+     * @return the punch ID, or null if not yet saved
+     */
     public Integer getId() {
         return id;
     }
 
+    /**
+     * Returns the terminal ID.
+     *
+     * @return the terminal ID
+     */
     public int getTerminalid() {
         return terminalid;
     }
 
+    /**
+     * Returns the badge that was punched.
+     *
+     * @return the badge that was punched
+     */
     public Badge getBadge() {
         return badge;
     }
 
+    /**
+     * Returns the original time of the punch.
+     *
+     * @return the original time of the punch
+     */
     public LocalDateTime getOriginaltimestamp() {
         return originaltimestamp;
     }
 
+    /**
+     * Returns the type of punch.
+     *
+     * @return the type of punch
+     */
     public EventType getPunchtype() {
         return punchtype;
     }
 
+    /**
+     * Returns the adjusted time, or null if not yet adjusted.
+     *
+     * @return the adjusted time, or null if not yet adjusted
+     */
     public LocalDateTime getAdjustedtimestamp() {
         return adjustedtimestamp;
     }
 
+    /**
+     * Returns the adjustment rule applied, or null if not yet adjusted.
+     *
+     * @return the adjustment rule applied, or null if not yet adjusted
+     */
     public PunchAdjustmentType getAdjustmenttype() {
         return adjustmenttype;
     }
 
+    /**
+     * Adjusts the punch time using the rules of the shift's schedule
+     * for that day: shift start/stop, grace period, dock penalty,
+     * lunch, and interval rounding. Weekend punches and days with no
+     * shift are only rounded. Time-out punches are not adjusted.
+     *
+     * @param s the employee's shift
+     */
     public void adjust(Shift s) {
 
         LocalDateTime ts = originaltimestamp.withNano(0);
@@ -219,6 +282,13 @@ public class Punch {
         );
     }
 
+    /**
+     * Rounds a time to the nearest interval within the hour.
+     *
+     * @param dt the time to round
+     * @param interval the interval in minutes
+     * @return the rounded time
+     */
     private LocalDateTime roundToInterval(
             LocalDateTime dt, int interval) {
 
@@ -247,6 +317,15 @@ public class Punch {
         return base.plusSeconds(upSeconds);
     }
 
+    /**
+     * Decides whether rounding changed the punch.
+     *
+     * @param original the original time
+     * @param adjusted the rounded time
+     * @param interval the interval in minutes
+     * @return NONE if the time was already on an interval,
+     *         otherwise INTERVAL_ROUND
+     */
     private PunchAdjustmentType getIntervalAdjustmentType(
             LocalDateTime original,
             LocalDateTime adjusted,
@@ -264,6 +343,11 @@ public class Punch {
         return PunchAdjustmentType.INTERVAL_ROUND;
     }
 
+    /**
+     * Returns the badge, punch type, and original time as text.
+     *
+     * @return the original punch as a string
+     */
     public String printOriginal() {
 
         DateTimeFormatter dtf =
@@ -279,6 +363,12 @@ public class Punch {
         return sb.toString().toUpperCase().trim();
     }
 
+    /**
+     * Returns the badge, punch type, adjusted time, and adjustment
+     * type as text.
+     *
+     * @return the adjusted punch as a string
+     */
     public String printAdjusted() {
 
         DateTimeFormatter dtf =
@@ -300,6 +390,11 @@ public class Punch {
         return sb.toString().trim();
     }
 
+    /**
+     * Returns the original punch as text.
+     *
+     * @return the result of printOriginal()
+     */
     @Override
     public String toString() {
         return printOriginal();

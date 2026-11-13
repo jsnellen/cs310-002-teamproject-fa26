@@ -21,6 +21,11 @@ public class DailySchedule {
     private final Integer dockPenalty;
     private final Integer lunchThreshold;
 
+    /**
+     * Creates a DailySchedule from a map of parameters.
+     *
+     * @param params a map of schedule field names to their string values
+     */
     public DailySchedule(Map<String, String> params) {
         this.id = Integer.valueOf(params.get("id"));
         this.shiftStart = LocalTime.parse(params.get("shiftstart"));
@@ -33,6 +38,14 @@ public class DailySchedule {
         this.lunchThreshold = Integer.valueOf(params.get("lunchthreshold"));
     }
 
+    /**
+     * Returns the minutes from start to stop, wrapping past
+     * midnight if stop is earlier than start.
+     *
+     * @param start the start time
+     * @param stop the stop time
+     * @return the minutes between the two times
+     */
     private static long minutesBetween(LocalTime start, LocalTime stop) {
         long minutes = ChronoUnit.MINUTES.between(start, stop);
         if (minutes < 0) {
@@ -41,46 +54,101 @@ public class DailySchedule {
         return minutes;
     }
 
+    /**
+     * Returns the ID of this daily schedule.
+     *
+     * @return the ID of this daily schedule
+     */
     public Integer getId() {
         return id;
     }
 
+    /**
+     * Returns the shift start time.
+     *
+     * @return the shift start time
+     */
     public LocalTime getShiftStart() {
         return shiftStart;
     }
 
+    /**
+     * Returns the shift stop time.
+     *
+     * @return the shift stop time
+     */
     public LocalTime getShiftStop() {
         return shiftStop;
     }
 
+    /**
+     * Returns the lunch start time.
+     *
+     * @return the lunch start time
+     */
     public LocalTime getLunchStart() {
         return lunchStart;
     }
 
+    /**
+     * Returns the lunch stop time.
+     *
+     * @return the lunch stop time
+     */
     public LocalTime getLunchStop() {
         return lunchStop;
     }
 
+    /**
+     * Returns the rounding interval in minutes.
+     *
+     * @return the rounding interval in minutes
+     */
     public Integer getRoundInterval() {
         return roundInterval;
     }
 
+    /**
+     * Returns the grace period in minutes.
+     *
+     * @return the grace period in minutes
+     */
     public Integer getGracePeriod() {
         return gracePeriod;
     }
 
+    /**
+     * Returns the dock penalty in minutes.
+     *
+     * @return the dock penalty in minutes
+     */
     public Integer getDockPenalty() {
         return dockPenalty;
     }
 
+    /**
+     * Returns the minutes worked before lunch is deducted.
+     *
+     * @return the minutes worked before lunch is deducted
+     */
     public Integer getLunchThreshold() {
         return lunchThreshold;
     }
 
+    /**
+     * Returns the shift length in minutes.
+     *
+     * @return the shift length in minutes
+     */
     public long getShiftDuration() {
         return minutesBetween(shiftStart, shiftStop);
     }
 
+    /**
+     * Returns the lunch length in minutes.
+     *
+     * @return the lunch length in minutes
+     */
     public long getLunchDuration() {
         return minutesBetween(lunchStart, lunchStop);
     }

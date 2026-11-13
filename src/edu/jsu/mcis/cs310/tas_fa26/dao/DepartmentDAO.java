@@ -6,14 +6,29 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Data access object for reading departments from the database.
+ */
 public class DepartmentDAO {
 
     private final DAOFactory daoFactory;
 
+    /**
+     * Creates a DepartmentDAO that uses the factory's connection.
+     *
+     * @param daoFactory the factory that supplies the connection
+     */
     public DepartmentDAO(DAOFactory daoFactory) {
         this.daoFactory = daoFactory;
     }
 
+    /**
+     * Finds a department by its ID.
+     *
+     * @param id the department ID
+     * @return the department, or null if no department has that ID
+     * @throws DAOException if a database error occurs
+     */
     public Department find(int id) {
 
         Department department = null;

@@ -14,6 +14,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+/**
+ * Data access object for reading and creating punches
+ * (rows in the event table).
+ */
 public class PunchDAO {
 
     private static final String QUERY_FIND =
@@ -30,10 +34,22 @@ public class PunchDAO {
 
     private final DAOFactory daoFactory;
 
+    /**
+     * Creates a PunchDAO that uses the factory's connection.
+     *
+     * @param daoFactory the factory that supplies the connection
+     */
     public PunchDAO(DAOFactory daoFactory) {
         this.daoFactory = daoFactory;
     }
 
+    /**
+     * Finds a punch by its ID.
+     *
+     * @param id the punch ID
+     * @return the punch, or null if no punch has that ID
+     * @throws DAOException if a database error occurs
+     */
     public Punch find(int id) {
 
         BadgeDAO badgeDao = daoFactory.getBadgeDAO();
@@ -102,6 +118,16 @@ public class PunchDAO {
         return punch;
     }
 
+    /**
+     * Retrieves all punches for a badge on a given day, in
+     * chronological order. Includes a closing punch on the next day
+     * for an overnight pair.
+     *
+     * @param badge the employee's badge
+     * @param date the day to retrieve
+     * @return the punches for that day
+     * @throws DAOException if a database error occurs
+     */
     public ArrayList<Punch> list(Badge badge, LocalDate date) {
 
         ArrayList<Punch> punches = new ArrayList<>();
@@ -248,6 +274,13 @@ public class PunchDAO {
         return punches;
     }
 
+    /**
+     * Saves a new punch. The punch is saved only if it came from
+     * terminal 0 or from the terminal of the employee's department.
+     *
+     * @param punch the punch to save
+     * @return the new punch's ID, or 0 if it was not saved
+     */
     public int create(Punch punch) {
 
         int id = 0;

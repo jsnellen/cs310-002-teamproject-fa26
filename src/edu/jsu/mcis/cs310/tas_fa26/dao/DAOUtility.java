@@ -19,11 +19,28 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * Utility methods for calculating worked minutes, absenteeism,
+ * and exporting punches as JSON.
+ */
 public final class DAOUtility {
 
     private DAOUtility() {
     }
 
+    /**
+     * Calculates the total minutes worked from a list of punches.
+     * Each clock-in is paired with the next clock-out; a time-out
+     * discards the open pair. On weekdays, the day's lunch duration
+     * is deducted when the daily total passes the lunch threshold
+     * and no lunch break was punched.
+     *
+     * @param punchlist the punches to total, in any order
+     * @param shift the shift whose daily schedules set the lunch rules
+     * @return the total minutes worked
+     * @throws IllegalArgumentException if a paired punch is not
+     *         adjusted or a clock-out comes before its clock-in
+     */
     public static int calculateTotalMinutes(
             ArrayList<Punch> punchlist, Shift shift) {
 
@@ -117,6 +134,14 @@ public final class DAOUtility {
         return Math.toIntExact(total);
     }
 
+    /**
+     * Checks whether the work periods include a break that covers
+     * the schedule's lunch period.
+     *
+     * @param periods the start and stop times of each work period
+     * @param schedule the daily schedule that defines the lunch period
+     * @return true if a lunch break was punched
+     */
     private static boolean hasRecordedLunch(
             ArrayList<LocalDateTime[]> periods,
             DailySchedule schedule) {
@@ -153,6 +178,18 @@ public final class DAOUtility {
         return false;
     }
 
+    /**
+     * Calculates the absenteeism percentage for a pay period:
+     * the share of scheduled minutes that were not worked.
+     * Scheduled minutes are the Monday-Friday shift minutes,
+     * minus lunch, from each day's schedule.
+     *
+     * @param punchlist the punches for the pay period
+     * @param shift the employee's shift
+     * @return the percentage, rounded to two decimal places
+     * @throws IllegalArgumentException if scheduled minutes are
+     *         zero or less
+     */
     public static BigDecimal calculateAbsenteeism(
             ArrayList<Punch> punchlist, Shift shift) {
 
@@ -200,6 +237,12 @@ public final class DAOUtility {
                 );
     }
 
+    /**
+     * Converts a list of punches into a JSON array string.
+     *
+     * @param dailypunchlist the punches to convert
+     * @return the punches as JSON
+     */
     public static String getPunchListAsJSON(
             ArrayList<Punch> dailypunchlist) {
 
@@ -208,6 +251,14 @@ public final class DAOUtility {
         );
     }
 
+    /**
+     * Converts a pay period's punches into a JSON object with the
+     * punch list, total minutes worked, and absenteeism percentage.
+     *
+     * @param punchlist the punches for the pay period
+     * @param shift the employee's shift
+     * @return the punches and totals as JSON
+     */
     public static String getPunchListPlusTotalsAsJSON(
             ArrayList<Punch> punchlist, Shift shift) {
 
@@ -233,6 +284,13 @@ public final class DAOUtility {
         return Jsoner.serialize(json);
     }
 
+    /**
+     * Builds a list of maps, one per punch, holding the punch
+     * fields as strings for JSON output.
+     *
+     * @param punchlist the punches to convert
+     * @return the punch data
+     */
     private static ArrayList<HashMap<String, String>>
             createPunchData(ArrayList<Punch> punchlist) {
 
