@@ -117,5 +117,28 @@ public class ShiftFindTest {
         assertEquals(30L, shift.getLunchDuration());
 
     }
+@Test
+public void testWeeklyDailySchedule() {
 
+    ShiftDAO shiftDAO = daoFactory.getShiftDAO();
+    Shift shift = shiftDAO.find(1);
+
+    assertNotNull(shift);
+
+    DailySchedule defaultSchedule = shift.getDefaultSchedule();
+
+    assertNotNull(defaultSchedule);
+
+    assertEquals(defaultSchedule,
+            shift.getDailySchedule(java.time.DayOfWeek.MONDAY));
+
+    assertEquals(defaultSchedule,
+            shift.getDailySchedule(java.time.DayOfWeek.SUNDAY));
+
+    shift.setDailySchedule(
+            java.time.DayOfWeek.SATURDAY, defaultSchedule);
+
+    assertEquals(defaultSchedule,
+            shift.getDailySchedule(java.time.DayOfWeek.SATURDAY));
+}
 }
