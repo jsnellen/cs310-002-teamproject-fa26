@@ -1,47 +1,32 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
+import com.github.cliftonlabs.json_simple.Jsonable;
+import com.github.cliftonlabs.json_simple.JsonObject;
+import com.github.cliftonlabs.json_simple.Jsoner;
+import java.io.IOException;
+import java.io.Writer;
+
 /**
  * Represents an employee ID badge.
  */
-public class Badge {
+public class Badge implements Jsonable {
 
-    /** The badge ID and the description (name of the badge holder). */
+    /** The badge ID and description. */
     private final String id, description;
 
-    /**
-     * Creates a new Badge.
-     *
-     * @param id the badge ID
-     * @param description the description of the badge (the badge holder's name)
-     */
     public Badge(String id, String description) {
         this.id = id;
         this.description = description;
     }
 
-    /**
-     * Returns the badge ID.
-     *
-     * @return the badge ID
-     */
     public String getId() {
         return id;
     }
 
-    /**
-     * Returns the description of the badge.
-     *
-     * @return the badge description
-     */
     public String getDescription() {
         return description;
     }
 
-    /**
-     * Returns a string with the badge ID and description.
-     *
-     * @return the formatted badge string
-     */
     @Override
     public String toString() {
 
@@ -54,4 +39,32 @@ public class Badge {
 
     }
 
+    @Override
+    public String toJson() {
+
+        JsonObject json = toJsonObject();
+        return Jsoner.serialize(json);
+
+    }
+
+    @Override
+    public void toJson(Writer writable) throws IOException {
+
+        JsonObject json = toJsonObject();
+        json.toJson(writable);
+
+    }
+
+    private JsonObject toJsonObject() {
+
+        JsonObject json = new JsonObject();
+
+        json.put("id", id);
+        json.put("description", description);
+
+        return json;
+
+    }
+
 }
+
