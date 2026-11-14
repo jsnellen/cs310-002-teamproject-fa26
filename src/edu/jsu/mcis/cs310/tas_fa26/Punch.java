@@ -1,16 +1,20 @@
-
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import com.github.cliftonlabs.json_simple.Jsonable;
+import com.github.cliftonlabs.json_simple.JsonObject;
+import com.github.cliftonlabs.json_simple.Jsoner;
+import java.io.IOException;
+import java.io.Writer;
 
 /**
  * Represents a single time clock punch (clock-in, clock-out,
  * or time-out) and its adjusted time.
  */
-public class Punch {
+public class Punch implements Jsonable {
 
     private Integer id;
     private int terminalid;
@@ -399,4 +403,67 @@ public class Punch {
     public String toString() {
         return printOriginal();
     }
+    
+    
+    @Override
+    public String toJson() {
+
+    JsonObject json = toJsonObject();
+    return Jsoner.serialize(json);
+
+    }
+
+    @Override
+    public void toJson(Writer writable) throws IOException {
+
+    JsonObject json = toJsonObject();
+    json.toJson(writable);
+
+    }
+
+    private JsonObject toJsonObject() {
+
+    JsonObject json = new JsonObject();
+
+    DateTimeFormatter dateFormat =
+            DateTimeFormatter.ofPattern(
+                    "EEE MM/dd/yyyy HH:mm:ss",
+                    java.util.Locale.US
+            );
+
+    json.put("id", id);
+    json.put("terminalid", terminalid);
+
+    json.put("badge",
+            badge != null
+                ? Jsoner.deserialize(
+                        badge.toJson(),
+                        new JsonObject()
+                  )
+                : null);
+
+    json.put("eventtype",
+            punchtype != null
+                ? punchtype.toString()
+                : null);
+
+    json.put("originaltimestamp",
+            originaltimestamp != null
+                ? originaltimestamp.format(dateFormat)
+                : null);
+
+    json.put("adjustedtimestamp",
+            adjustedtimestamp != null
+                ? adjustedtimestamp.format(dateFormat)
+                : null);
+
+    json.put("adjustmenttype",
+            adjustmenttype != null
+                ? adjustmenttype.toString()
+                : null);
+
+    return json;
+
+    }
+
 }
