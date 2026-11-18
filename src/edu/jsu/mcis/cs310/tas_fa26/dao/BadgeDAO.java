@@ -9,6 +9,9 @@ import java.sql.*;
 public class BadgeDAO {
 
     private static final String QUERY_FIND = "SELECT * FROM badge WHERE id = ?";
+    private static final String QUERY_CREATE = "INSERT INTO badge (id, description) VALUES (?,?)";
+    private static final String QUERY_DELETE = "DELETE FROM badge WHERE id = ?";
+    private static final String QUERY_UPDATE = "UPDATE badge SET description = ? WHERE id = ?";
 
     private final DAOFactory daoFactory;
 
@@ -89,5 +92,85 @@ public class BadgeDAO {
         return badge;
 
     }
+    
+    public boolean create (Badge badge){
+    PreparedStatement ps = null;
+    
+    try{
+        Connection conn = daoFactory.getConnection();
+        ps = conn.prepareStatement(QUERY_CREATE);
+        ps.setString(1, badge.getId());
+        ps.setString(2, badge.getDescription());
+        int rowsAffected = ps.executeUpdate();
+        return rowsAffected == 1;
+    }
+    
+    catch (SQLException e){
+        throw new DAOException(e.getMessage());
+    }
+    
+    finally{
+        try{
+            if(ps != null){
+                ps.close();
+            }
+        } catch(SQLException e){
+            throw new DAOException(e.getMessage());
+        }
+    }
+    }
+    
+    public boolean delete (String id){
+        PreparedStatement ps = null;
+        
+        try{
+        Connection conn = daoFactory.getConnection();
+        ps = conn.prepareStatement(QUERY_DELETE);
+        ps.setString(1, id);
+        int rowsAffected = ps.executeUpdate();
+        return rowsAffected == 1;
+       }
+        
+        catch (SQLException e){
+        throw new DAOException(e.getMessage());
+    }
+        finally{
+        try{
+            if(ps != null){
+                ps.close();
+            }
+        } catch(SQLException e){
+            throw new DAOException(e.getMessage());
+        }
+    }
+    }
+    
+    public boolean update (Badge badge){
+        PreparedStatement ps = null;
+    
+        try{
+        Connection conn = daoFactory.getConnection();
+         ps = conn.prepareStatement(QUERY_UPDATE);
+         ps.setString(1, badge.getDescription());
+         ps.setString(2, badge.getId());
+         int rowsAffected = ps.executeUpdate();
+         return rowsAffected == 1;
+        }
+        
+        catch (SQLException e){
+        throw new DAOException(e.getMessage());
+        }   
+        finally{
+        try{
+            if(ps != null){
+                ps.close();
+            }
+        } catch(SQLException e){
+            throw new DAOException(e.getMessage());
+        }
+        }
+    }
+        
+    
 
 }
