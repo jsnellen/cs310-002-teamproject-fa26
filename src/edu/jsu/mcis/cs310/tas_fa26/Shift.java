@@ -44,74 +44,149 @@ public class Shift implements Jsonable {
         }
     }
 
+    /**
+     * Returns the unique ID of this shift.
+     *
+     * @return the shift ID
+     */
     public Integer getId() {
         return id;
     }
 
+    /**
+     * Returns the description of this shift.
+     *
+     * @return the shift description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Returns the default daily schedule.
+     *
+     * @return the default daily schedule
+     */
     public DailySchedule getDefaultSchedule() {
         return defaultSchedule;
     }
 
     /**
-     * Sets the schedule for one day of the week,
-     * replacing the default.
+     * Sets the schedule for one day of the week, replacing the default.
+     *
+     * @param day the day of the week
+     * @param schedule the schedule to use on that day
      */
     public void setDailySchedule(DayOfWeek day, DailySchedule schedule) {
         dailySchedules.put(day, schedule);
     }
 
     /**
-     * Returns the schedule for a day of the week,
-     * or the default schedule if that day has none.
+     * Returns the schedule for a day of the week, or the default
+     * schedule if that day has none.
+     *
+     * @param day the day of the week
+     * @return the schedule for that day
      */
     public DailySchedule getDailySchedule(DayOfWeek day) {
         return dailySchedules.getOrDefault(day, defaultSchedule);
     }
 
+    /**
+     * Returns the default shift start time.
+     *
+     * @return the default shift start time
+     */
     public LocalTime getShiftStart() {
         return defaultSchedule.getShiftStart();
     }
 
+    /**
+     * Returns the default shift stop time.
+     *
+     * @return the default shift stop time
+     */
     public LocalTime getShiftStop() {
         return defaultSchedule.getShiftStop();
     }
 
+    /**
+     * Returns the default lunch start time.
+     *
+     * @return the default lunch start time
+     */
     public LocalTime getLunchStart() {
         return defaultSchedule.getLunchStart();
     }
 
+    /**
+     * Returns the default lunch stop time.
+     *
+     * @return the default lunch stop time
+     */
     public LocalTime getLunchStop() {
         return defaultSchedule.getLunchStop();
     }
 
+    /**
+     * Returns the default rounding interval in minutes.
+     *
+     * @return the default rounding interval in minutes
+     */
     public Integer getRoundInterval() {
         return defaultSchedule.getRoundInterval();
     }
 
+    /**
+     * Returns the default grace period in minutes.
+     *
+     * @return the default grace period in minutes
+     */
     public Integer getGracePeriod() {
         return defaultSchedule.getGracePeriod();
     }
 
+    /**
+     * Returns the default dock penalty in minutes.
+     *
+     * @return the default dock penalty in minutes
+     */
     public Integer getDockPenalty() {
         return defaultSchedule.getDockPenalty();
     }
 
+    /**
+     * Returns the default minutes worked before lunch is deducted.
+     *
+     * @return the default minutes worked before lunch is deducted
+     */
     public Integer getLunchThreshold() {
         return defaultSchedule.getLunchThreshold();
     }
 
+    /**
+     * Returns the default shift length in minutes.
+     *
+     * @return the default shift length in minutes
+     */
     public long getShiftDuration() {
         return defaultSchedule.getShiftDuration();
     }
 
+    /**
+     * Returns the default lunch length in minutes.
+     *
+     * @return the default lunch length in minutes
+     */
     public long getLunchDuration() {
         return defaultSchedule.getLunchDuration();
     }
 
+    /**
+     * Returns a summary of the default shift and lunch times.
+     *
+     * @return the shift as a string
+     */
     @Override
     public String toString() {
 
@@ -139,6 +214,11 @@ public class Shift implements Jsonable {
 
     // Version 2: JSON Serialization
 
+    /**
+     * Returns this shift as a JSON string.
+     *
+     * @return the JSON string
+     */
     @Override
     public String toJson() {
 
@@ -147,6 +227,12 @@ public class Shift implements Jsonable {
 
     }
 
+    /**
+     * Writes this shift as JSON to the given writer.
+     *
+     * @param writable the writer to write to
+     * @throws IOException if writing fails
+     */
     @Override
     public void toJson(Writer writable) throws IOException {
 
@@ -155,6 +241,11 @@ public class Shift implements Jsonable {
 
     }
 
+    /**
+     * Builds a JSON object containing this shift's fields.
+     *
+     * @return the JSON object
+     */
     private JsonObject toJsonObject() {
 
         JsonObject json = new JsonObject();

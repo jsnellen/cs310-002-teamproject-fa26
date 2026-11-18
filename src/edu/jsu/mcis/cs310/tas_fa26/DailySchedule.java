@@ -48,6 +48,10 @@ public class DailySchedule implements Jsonable {
     /**
      * Returns the minutes from start to stop, wrapping past
      * midnight if stop is earlier than start.
+     *
+     * @param start the start time
+     * @param stop the stop time
+     * @return the minutes between the two times
      */
     private static long minutesBetween(LocalTime start, LocalTime stop) {
         long minutes = ChronoUnit.MINUTES.between(start, stop);
@@ -57,52 +61,112 @@ public class DailySchedule implements Jsonable {
         return minutes;
     }
 
+    /**
+     * Returns the ID of this daily schedule.
+     *
+     * @return the ID of this daily schedule
+     */
     public Integer getId() {
         return id;
     }
 
+    /**
+     * Returns the shift start time.
+     *
+     * @return the shift start time
+     */
     public LocalTime getShiftStart() {
         return shiftStart;
     }
 
+    /**
+     * Returns the shift stop time.
+     *
+     * @return the shift stop time
+     */
     public LocalTime getShiftStop() {
         return shiftStop;
     }
 
+    /**
+     * Returns the lunch start time.
+     *
+     * @return the lunch start time
+     */
     public LocalTime getLunchStart() {
         return lunchStart;
     }
 
+    /**
+     * Returns the lunch stop time.
+     *
+     * @return the lunch stop time
+     */
     public LocalTime getLunchStop() {
         return lunchStop;
     }
 
+    /**
+     * Returns the rounding interval in minutes.
+     *
+     * @return the rounding interval in minutes
+     */
     public Integer getRoundInterval() {
         return roundInterval;
     }
 
+    /**
+     * Returns the grace period in minutes.
+     *
+     * @return the grace period in minutes
+     */
     public Integer getGracePeriod() {
         return gracePeriod;
     }
 
+    /**
+     * Returns the dock penalty in minutes.
+     *
+     * @return the dock penalty in minutes
+     */
     public Integer getDockPenalty() {
         return dockPenalty;
     }
 
+    /**
+     * Returns the minutes worked before lunch is deducted.
+     *
+     * @return the minutes worked before lunch is deducted
+     */
     public Integer getLunchThreshold() {
         return lunchThreshold;
     }
 
+    /**
+     * Returns the shift length in minutes.
+     *
+     * @return the shift length in minutes
+     */
     public long getShiftDuration() {
         return minutesBetween(shiftStart, shiftStop);
     }
 
+    /**
+     * Returns the lunch length in minutes.
+     *
+     * @return the lunch length in minutes
+     */
     public long getLunchDuration() {
         return minutesBetween(lunchStart, lunchStop);
     }
 
     // Version 2: JSON Serialization
 
+    /**
+     * Returns this daily schedule as a JSON string.
+     *
+     * @return the JSON string
+     */
     @Override
     public String toJson() {
 
@@ -111,6 +175,12 @@ public class DailySchedule implements Jsonable {
 
     }
 
+    /**
+     * Writes this daily schedule as JSON to the given writer.
+     *
+     * @param writable the writer to write to
+     * @throws IOException if writing fails
+     */
     @Override
     public void toJson(Writer writable) throws IOException {
 
@@ -119,6 +189,11 @@ public class DailySchedule implements Jsonable {
 
     }
 
+    /**
+     * Builds a JSON object containing this daily schedule's fields.
+     *
+     * @return the JSON object
+     */
     private JsonObject toJsonObject() {
 
         JsonObject json = new JsonObject();

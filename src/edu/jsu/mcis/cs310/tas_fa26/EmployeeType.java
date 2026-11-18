@@ -23,6 +23,8 @@ public enum EmployeeType implements JsonKey {
 
     /**
      * Creates an employee type with the given description.
+     *
+     * @param d the description of the employee type
      */
     private EmployeeType(String d) {
         description = d;
@@ -30,6 +32,8 @@ public enum EmployeeType implements JsonKey {
 
     /**
      * Returns the readable description of the employee type.
+     *
+     * @return the description of the employee type
      */
     @Override
     public String toString() {
@@ -38,18 +42,30 @@ public enum EmployeeType implements JsonKey {
 
     // Version 2: JSON Key Implementation
 
+    /**
+     * Returns the JSON key for this type (its name in lowercase).
+     *
+     * @return the JSON key
+     */
     @Override
     public String getKey() {
         return this.name().toLowerCase();
     }
 
+    /**
+     * Returns the JSON value for this type (its description).
+     *
+     * @return the description
+     */
     @Override
     public Object getValue() {
         return this.description;
     }
 
     /**
-     * Serializes all employee types into a JSON array.
+     * Returns every employee type as a JSON array of ordinals, names, and descriptions.
+     *
+     * @return the JSON array as a string
      */
     public static String toJson() {
 
