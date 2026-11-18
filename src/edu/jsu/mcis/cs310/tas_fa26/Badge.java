@@ -12,9 +12,15 @@ import java.util.zip.CRC32;
  */
 public class Badge implements Jsonable {
 
-    /** The badge ID and description. */
+    /** The badge ID and the description (name of the badge holder). */
     private final String id, description;
 
+    /**
+     * Creates a new Badge.
+     *
+     * @param id the badge ID
+     * @param description the description of the badge (the badge holder's name)
+     */
     public Badge(String id, String description) {
         this.id = id;
         this.description = description;
@@ -28,14 +34,29 @@ public class Badge implements Jsonable {
          this.id = String.format("%08X",checksum);
     }
 
+    /**
+     * Returns the badge ID.
+     *
+     * @return the badge ID
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Returns the description of the badge.
+     *
+     * @return the badge description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Returns a string with the badge ID and description.
+     *
+     * @return the formatted badge string
+     */
     @Override
     public String toString() {
 
@@ -48,6 +69,11 @@ public class Badge implements Jsonable {
 
     }
 
+    /**
+     * Returns this badge as a JSON string.
+     *
+     * @return the JSON string
+     */
     @Override
     public String toJson() {
 
@@ -56,6 +82,12 @@ public class Badge implements Jsonable {
 
     }
 
+    /**
+     * Writes this badge as JSON to the given writer.
+     *
+     * @param writable the writer to write to
+     * @throws IOException if writing fails
+     */
     @Override
     public void toJson(Writer writable) throws IOException {
 
@@ -64,6 +96,11 @@ public class Badge implements Jsonable {
 
     }
 
+    /**
+     * Builds a JSON object containing this badge's fields.
+     *
+     * @return the JSON object
+     */
     private JsonObject toJsonObject() {
 
         JsonObject json = new JsonObject();

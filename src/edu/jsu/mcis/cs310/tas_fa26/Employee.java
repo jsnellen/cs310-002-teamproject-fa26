@@ -44,6 +44,16 @@ public class Employee implements Jsonable {
 
     /**
      * Creates a new Employee.
+     *
+     * @param id the unique numeric ID of the employee
+     * @param badge the employee's ID badge
+     * @param firstname the employee's first name
+     * @param middlename the employee's middle name or initial
+     * @param lastname the employee's last name
+     * @param employeeType the employee's type
+     * @param department the department the employee belongs to
+     * @param active the date the employee became active
+     * @param shift the shift the employee is assigned to
      */
     public Employee(int id, Badge badge, String firstname, String middlename,
                     String lastname, EmployeeType employeeType,
@@ -60,44 +70,92 @@ public class Employee implements Jsonable {
         this.shift = shift;
     }
 
+    /**
+     * Returns the ID of the employee.
+     *
+     * @return the employee ID
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Returns the employee's badge.
+     *
+     * @return the badge
+     */
     public Badge getBadge() {
         return badge;
     }
 
+    /**
+     * Returns the employee's first name.
+     *
+     * @return the first name
+     */
     public String getFirstname() {
         return firstname;
     }
 
+    /**
+     * Returns the employee's middle name or initial.
+     *
+     * @return the middle name
+     */
     public String getMiddlename() {
         return middlename;
     }
 
+    /**
+     * Returns the employee's last name.
+     *
+     * @return the last name
+     */
     public String getLastname() {
         return lastname;
     }
 
+    /**
+     * Returns the employee's type.
+     *
+     * @return the employee type
+     */
     public EmployeeType getEmployeeType() {
         return employeeType;
     }
 
+    /**
+     * Returns the employee's department.
+     *
+     * @return the department
+     */
     public Department getDepartment() {
         return department;
     }
 
+    /**
+     * Returns the employee's shift.
+     *
+     * @return the shift
+     */
     public Shift getShift() {
         return shift;
     }
 
+    /**
+     * Returns the date the employee became active.
+     *
+     * @return the active date
+     */
     public Timestamp getActive() {
         return active;
     }
 
     /**
-     * Returns a formatted description of the employee.
+     * Returns a string with the employee's ID, name, badge ID, type,
+     * department, and active date.
+     *
+     * @return the formatted employee string
      */
     @Override
     public String toString() {
@@ -116,6 +174,11 @@ public class Employee implements Jsonable {
 
     // Version 2: JSON Serialization
 
+    /**
+     * Returns this employee as a JSON string.
+     *
+     * @return the JSON string
+     */
     @Override
     public String toJson() {
 
@@ -124,6 +187,12 @@ public class Employee implements Jsonable {
 
     }
 
+    /**
+     * Writes this employee as JSON to the given writer.
+     *
+     * @param writable the writer to write to
+     * @throws IOException if writing fails
+     */
     @Override
     public void toJson(Writer writable) throws IOException {
 
@@ -132,6 +201,11 @@ public class Employee implements Jsonable {
 
     }
 
+    /**
+     * Builds a JSON object containing this employee's fields.
+     *
+     * @return the JSON object
+     */
     private JsonObject toJsonObject() {
 
         JsonObject json = new JsonObject();

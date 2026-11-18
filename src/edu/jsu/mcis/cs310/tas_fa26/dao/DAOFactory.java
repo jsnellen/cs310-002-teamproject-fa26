@@ -100,4 +100,13 @@ public final class DAOFactory {
         return new AbsenteeismDAO(this);
     }
 
+    
+    /**
+    * Creates a DAO for reports.
+    *
+    * @return a new ReportDAO
+        */
+    public ReportDAO getReportDAO() {
+        return new ReportDAO(this);
+    }
 }
