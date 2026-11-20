@@ -4,6 +4,8 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.io.IOException;
 import java.io.Writer;
+import java.time.LocalDateTime;
+import java.util.Map;
 
 import com.github.cliftonlabs.json_simple.Jsonable;
 import com.github.cliftonlabs.json_simple.JsonObject;
@@ -19,28 +21,31 @@ public class Employee implements Jsonable {
     private final int id;
 
     /** The employee's ID badge. */
-    private final Badge badge;
+    private Badge badge;
 
     /** The employee's first name. */
-    private final String firstname;
+    private String firstname;
 
     /** The employee's middle name or initial. */
-    private final String middlename;
+    private String middlename;
 
     /** The employee's last name. */
-    private final String lastname;
+    private String lastname;
 
     /** The employee's type (part-time or full-time). */
-    private final EmployeeType employeeType;
+    private EmployeeType employeeType;
 
     /** The department the employee belongs to. */
-    private final Department department;
+    private Department department;
 
     /** The shift the employee is assigned to. */
-    private final Shift shift;
+    private Shift shift;
 
     /** The date the employee became active. */
-    private final Timestamp active;
+    private Timestamp active;
+
+    /** The date the employee became inactive, or null if still active. */
+    private Timestamp inactive;
 
     /**
      * Creates a new Employee.
@@ -68,6 +73,56 @@ public class Employee implements Jsonable {
         this.department = department;
         this.active = active;
         this.shift = shift;
+        this.inactive = null;
+    }
+
+    /**
+     * Creates an Employee from an associative collection of parameters.
+     *
+     * New employees may omit the ID because the database assigns it.
+     * Dates may be supplied as LocalDateTime or Timestamp objects.
+     *
+     * @param params the employee's field values
+     */
+    public Employee(Map<String, Object> params) {
+
+        this.id = params.get("id") == null
+                ? 0 : ((Number) params.get("id")).intValue();
+
+        this.badge = (Badge) params.get("badge");
+        this.firstname = (String) params.get("firstname");
+        this.middlename = (String) params.get("middlename");
+        this.lastname = (String) params.get("lastname");
+        this.employeeType = (EmployeeType) params.get("employeetype");
+        this.department = (Department) params.get("department");
+        this.shift = (Shift) params.get("shift");
+
+        this.active = toTimestamp(params.get("active"));
+        this.inactive = toTimestamp(params.get("inactive"));
+    }
+
+    /**
+     * Converts a supported date value to a Timestamp.
+     *
+     * @param value a LocalDateTime, Timestamp, or null
+     * @return the timestamp, or null
+     */
+    private static Timestamp toTimestamp(Object value) {
+
+        if (value == null) {
+            return null;
+        }
+
+        if (value instanceof Timestamp) {
+            return (Timestamp) value;
+        }
+
+        if (value instanceof LocalDateTime) {
+            return Timestamp.valueOf((LocalDateTime) value);
+        }
+
+        throw new IllegalArgumentException(
+                "Employee dates must be LocalDateTime or Timestamp objects.");
     }
 
     /**
@@ -89,12 +144,30 @@ public class Employee implements Jsonable {
     }
 
     /**
+     * Updates the employee's badge.
+     *
+     * @param badge the new badge
+     */
+    public void setBadge(Badge badge) {
+        this.badge = badge;
+    }
+
+    /**
      * Returns the employee's first name.
      *
      * @return the first name
      */
     public String getFirstname() {
         return firstname;
+    }
+
+    /**
+     * Updates the employee's first name.
+     *
+     * @param firstname the new first name
+     */
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
     }
 
     /**
@@ -107,12 +180,30 @@ public class Employee implements Jsonable {
     }
 
     /**
+     * Updates the employee's middle name or initial.
+     *
+     * @param middlename the new middle name
+     */
+    public void setMiddlename(String middlename) {
+        this.middlename = middlename;
+    }
+
+    /**
      * Returns the employee's last name.
      *
      * @return the last name
      */
     public String getLastname() {
         return lastname;
+    }
+
+    /**
+     * Updates the employee's last name.
+     *
+     * @param lastname the new last name
+     */
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
     }
 
     /**
@@ -125,12 +216,30 @@ public class Employee implements Jsonable {
     }
 
     /**
+     * Updates the employee's type.
+     *
+     * @param employeeType the new employee type
+     */
+    public void setEmployeetype(EmployeeType employeeType) {
+        this.employeeType = employeeType;
+    }
+
+    /**
      * Returns the employee's department.
      *
      * @return the department
      */
     public Department getDepartment() {
         return department;
+    }
+
+    /**
+     * Updates the employee's department.
+     *
+     * @param department the new department
+     */
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 
     /**
@@ -143,12 +252,48 @@ public class Employee implements Jsonable {
     }
 
     /**
+     * Updates the employee's assigned shift.
+     *
+     * @param shift the new shift
+     */
+    public void setShift(Shift shift) {
+        this.shift = shift;
+    }
+
+    /**
      * Returns the date the employee became active.
      *
      * @return the active date
      */
     public Timestamp getActive() {
         return active;
+    }
+
+    /**
+     * Updates the date the employee became active.
+     *
+     * @param active the new active date
+     */
+    public void setActive(LocalDateTime active) {
+        this.active = active == null ? null : Timestamp.valueOf(active);
+    }
+
+    /**
+     * Returns the date the employee became inactive.
+     *
+     * @return the inactive date, or null if still active
+     */
+    public Timestamp getInactive() {
+        return inactive;
+    }
+
+    /**
+     * Updates the date the employee became inactive.
+     *
+     * @param inactive the new inactive date, or null if still active
+     */
+    public void setInactive(LocalDateTime inactive) {
+        this.inactive = inactive == null ? null : Timestamp.valueOf(inactive);
     }
 
     /**
@@ -218,12 +363,14 @@ public class Employee implements Jsonable {
         json.put("middlename", middlename);
         json.put("lastname", lastname);
 
-        json.put("employeetype", employeeType.toString());
+        json.put("employeetype",
+                employeeType != null ? employeeType.toString() : null);
 
         json.put("active",
                 active != null ? dateFormat.format(active) : null);
 
-        json.put("inactive", null);
+        json.put("inactive",
+                inactive != null ? dateFormat.format(inactive) : null);
 
         // Nested Badge object
         json.put("badge",

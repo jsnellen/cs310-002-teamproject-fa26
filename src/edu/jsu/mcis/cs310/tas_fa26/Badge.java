@@ -13,7 +13,8 @@ import java.util.zip.CRC32;
 public class Badge implements Jsonable {
 
     /** The badge ID and the description (name of the badge holder). */
-    private final String id, description;
+    private final String id;
+    private String description;
 
     /**
      * Creates a new Badge.
@@ -25,13 +26,20 @@ public class Badge implements Jsonable {
         this.id = id;
         this.description = description;
     }
-    
-    public Badge(String description){
-         this.description = description;
-         CRC32 crc = new CRC32();
-         crc.update(description.getBytes());
-         long checksum = crc.getValue();
-         this.id = String.format("%08X",checksum);
+
+    /**
+     * Creates a new Badge with an ID generated from its description.
+     *
+     * @param description the description of the badge (the badge holder's name)
+     */
+    public Badge(String description) {
+        this.description = description;
+
+        CRC32 crc = new CRC32();
+        crc.update(description.getBytes());
+
+        long checksum = crc.getValue();
+        this.id = String.format("%08X", checksum);
     }
 
     /**
@@ -50,6 +58,15 @@ public class Badge implements Jsonable {
      */
     public String getDescription() {
         return description;
+    }
+
+    /**
+     * Updates the badge holder's description while preserving the badge ID.
+     *
+     * @param description the new badge description
+     */
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     /**
@@ -113,4 +130,3 @@ public class Badge implements Jsonable {
     }
 
 }
-
