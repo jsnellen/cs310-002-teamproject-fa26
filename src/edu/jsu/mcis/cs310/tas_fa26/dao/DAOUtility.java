@@ -31,9 +31,10 @@ public final class DAOUtility {
     /**
      * Calculates the total minutes worked from a list of punches.
      * Each clock-in is paired with the next clock-out; a time-out
-     * discards the open pair. On weekdays, the day's lunch duration
-     * is deducted when the daily total passes the lunch threshold
-     * and no lunch break was punched.
+     * discards the open pair, and a second clock-in before a
+     * clock-out is ignored. On weekdays, the day's lunch duration is
+     * deducted when any single work period is longer than the lunch
+     * threshold.
      *
      * @param punchlist the punches to total, in any order
      * @param shift the shift whose daily schedules set the lunch rules
@@ -59,7 +60,11 @@ public final class DAOUtility {
 
             if (punch.getPunchtype() == EventType.CLOCK_IN) {
 
-                clockIn = punch;
+                // Keep the first clock-in if a second one comes
+                // before any clock-out.
+                if (clockIn == null) {
+                    clockIn = punch;
+                }
 
             } else if (punch.getPunchtype() == EventType.TIME_OUT) {
 
@@ -122,8 +127,7 @@ public final class DAOUtility {
 
             if (!weekend
                     && schedule.getShiftDuration() > 0
-                    && dailyMinutes > schedule.getLunchThreshold()
-                    && !hasRecordedLunch(periods, schedule)) {
+                    && hasLongPeriod(periods, schedule)) {
 
                 dailyMinutes -= schedule.getLunchDuration();
             }
@@ -135,42 +139,21 @@ public final class DAOUtility {
     }
 
     /**
-     * Checks whether the work periods include a break that covers
-     * the schedule's lunch period.
+     * Checks whether any single clock-in/clock-out period is longer
+     * than the lunch threshold, meaning the employee worked through
+     * lunch without punching out for it.
      *
      * @param periods the start and stop times of each work period
-     * @param schedule the daily schedule that defines the lunch period
-     * @return true if a lunch break was punched
+     * @param schedule the daily schedule that defines the threshold
+     * @return true if lunch should be deducted
      */
-    private static boolean hasRecordedLunch(
+    private static boolean hasLongPeriod(
             ArrayList<LocalDateTime[]> periods,
             DailySchedule schedule) {
 
-        for (int i = 1; i < periods.size(); i++) {
-
-            LocalDateTime previousOut =
-                    periods.get(i - 1)[1];
-
-            LocalDateTime nextIn =
-                    periods.get(i)[0];
-
-            LocalDateTime lunchStart =
-                    previousOut.toLocalDate().atTime(
-                            schedule.getLunchStart()
-                    );
-
-            LocalDateTime lunchStop =
-                    previousOut.toLocalDate().atTime(
-                            schedule.getLunchStop()
-                    );
-
-            if (lunchStop.isBefore(lunchStart)) {
-                lunchStop = lunchStop.plusDays(1);
-            }
-
-            if (!previousOut.isAfter(lunchStart)
-                    && !nextIn.isBefore(lunchStop)) {
-
+        for (LocalDateTime[] period : periods) {
+            if (ChronoUnit.MINUTES.between(period[0], period[1])
+                    > schedule.getLunchThreshold()) {
                 return true;
             }
         }

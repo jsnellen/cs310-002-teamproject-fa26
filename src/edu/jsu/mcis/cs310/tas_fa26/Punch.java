@@ -314,7 +314,7 @@ public class Punch implements Jsonable {
             return base.plusSeconds(totalSecondsPastHour);
         }
 
-        if (remainder < intervalSeconds / 2.0) {
+        if (remainder < (interval / 2) * 60) {
             return base.plusSeconds(downSeconds);
         }
 
